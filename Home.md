@@ -15,3 +15,15 @@ One example:
 - cia401.<deviceno>.pin-14-in
 - ....
 
+Device number should be the device ordinal in the configuration, and a specific device can support various profiles (one being the major one, rest needing to be specified directly)
+
+## Configuration
+
+Configuration should be overhauled. The configuration for the component should meet the following criteria:
+- human readable. The user should be able to read it / edit it directly without relying on an external tool.
+- able to specify all the required configuration for the devices
+  + Object Dictionary writes with specific values, that will be converted into a ConciseDCF stream for the boot
+  + PDO configuration for the device, being able to specify the PDO parameters and mapping, and do so keeping in mind the correlation between the slave and the master
+
+For the PDOs, there can be devices with fixed PDO mapping setups on the device, and the configuration should account for this (defining the slave PDOs as read-only). In that case, only the master PDOs shall be created matching the slave's PDOs
+The PDOs should be defined pointing to local process variables on the manager side, which means we should be able to dynamically create the OD entries required. Since index creation is a bit complicated at this point, we can fix the indexes (provide a pre-defined set), and then create sub-indexes for each device/use as described in the configuration
