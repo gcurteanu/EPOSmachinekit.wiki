@@ -1,7 +1,7 @@
 #Configuration ideas/examples
 
 YAML?
-
+```
 slave:
   canid: 0x100
   profiles: 402 401
@@ -20,3 +20,4 @@ slave:
           local: status-word
         - 0x1234 size=4
           local: actual-position
+```
