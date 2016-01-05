@@ -23,11 +23,11 @@ slave:
           local: my-status-word
         - 0x1234 type=UNS32
           local: my-actual-position
-  profile: 402
+  profile-402:
     control-word: my-control-word
     status-word: my-status-word
     desired-position: my-desired-position
-  profile: 401
+  profile-401:
     my-bits:
       - bit: 0
         name: device-enable
