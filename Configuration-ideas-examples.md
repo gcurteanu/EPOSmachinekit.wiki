@@ -52,8 +52,12 @@ One other possibility is to use INI files. That will make it quite standard, but
 [master]
 boot_time = 1000ms
 
-[slave]
+[slave0]
 canid=0x100
 mandatory=true
 configure=true
+
+[slave0.configuration]
+object=0x02893,0x00,INT32,0x253253
+
 ```
