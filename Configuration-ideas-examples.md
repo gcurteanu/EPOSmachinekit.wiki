@@ -8,8 +8,8 @@ slave:
     - 402
     - 401
   configuration:
-    - 0x1200 sub=0x03 size=2 value=100
-    - 0x6234 size=4 value=0x12FF34FF
+    - 0x1200 sub=0x03 type=INT16 value=100
+    - 0x6234 type=UNS32 value=0x12FF34FF
   od:
     my-control-word: 0x1234 type=UNS16
     my-status-word: 0x8435 type=INTEGER16
@@ -37,3 +37,8 @@ slave:
       - bit: 7
 ...
 ```
+The YAML above does the following:
+- defines one slave at CAN ID 0x100, having 402 as the primary profile and 401 as secondary
+- defines a device start configuration for several values (if sub= is not provided, it's assumed to be 0x00). These will be used to create a ConciseDCF stream
+- defines the local object dictionary entries that we'll use later
+- define the PDOs. Since it's read-only, the device will not be configured with the mappings, those are assumed to be in place. Only a corresponding local PDO is created. Otherwise, the PDO configuration and mapping is added to the device's DCF stream.
