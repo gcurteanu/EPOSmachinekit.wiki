@@ -1,3 +1,5 @@
+
+***
 Welcome to the EPOSmachinekit wiki!
 
 #Future state / ideas:
@@ -27,3 +29,5 @@ Configuration should be overhauled. The configuration for the component should m
 
 For the PDOs, there can be devices with fixed PDO mapping setups on the device, and the configuration should account for this (defining the slave PDOs as read-only). In that case, only the master PDOs shall be created matching the slave's PDOs
 The PDOs should be defined pointing to local process variables on the manager side, which means we should be able to dynamically create the OD entries required. Since index creation is a bit complicated at this point, we can fix the indexes (provide a pre-defined set), and then create sub-indexes for each device/use as described in the configuration
+
+[Configuration ideas/examples]
