@@ -1,7 +1,7 @@
 #Configuration ideas/examples
 
 YAML?
-```
+```yaml
 slave:
   canid: 0x100
   profiles: 402 401
