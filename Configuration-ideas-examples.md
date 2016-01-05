@@ -2,8 +2,11 @@
 
 YAML?
 ```yaml
+boot-time: 1000ms
 slave:
   canid: 0x100
+  mandatory: true
+  configure: true
   profile:
     - 402
     - 401
@@ -42,3 +45,15 @@ The YAML above does the following:
 - defines a device start configuration for several values (if sub= is not provided, it's assumed to be 0x00). These will be used to create a ConciseDCF stream
 - defines the local object dictionary entries that we'll use later
 - define the PDOs. Since it's read-only, the device will not be configured with the mappings, those are assumed to be in place. Only a corresponding local PDO is created. Otherwise, the PDO configuration and mapping is added to the device's DCF stream.
+
+One other possibility is to use INI files. That will make it quite standard, but probably configuration will be a bit more complicated
+
+```ini
+[master]
+boot_time = 1000ms
+
+[slave]
+canid=0x100
+mandatory=true
+configure=true
+```
