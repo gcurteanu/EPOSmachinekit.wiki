@@ -51,13 +51,26 @@ One other possibility is to use INI files. That will make it quite standard, but
 ```ini
 [master]
 boot_time = 1000ms
+use_sync = false
+sync_interval = 100us
 
 [slave0]
-canid=0x100
-mandatory=true
-configure=true
+canid = 0x100
+heartbeat = 10ms
+mandatory = true # define if slave mandatory or not
+configure = true # define if we do slave configuration or not (if not we assume slave configuration already set)
+numrxpdo = 4 # define the number of RxPDOs of the device that we'll use
+numtxpdo = 4 # define the number of TxPDOs of the device that we'll use
+staticpdo = false # do we have to configure the device side PDOs? If staticpdo=true device has the PDOs fixed
 
-[slave0.configuration]
+[slave0.configuration] # static drive configuration, OD entries with values
 object=0x02893,0x00,INT32,0x253253
+...
 
+[slave0.rxpdo0] # RxPDO configuration
+transmit_type = EVENT # (other values are SYNC, SYNC1-NN)
+interval = 1ms # the interval to be used, it's set on the master
+mapcount = 2 # how many items we have
+control_word=0x02893,0x00,INT32 # <local object> = <remote object>. local can be an alias? Arrays are assumed (device number is the sub-index)
+0x5013=0x02893,0x00,INT8
 ```
