@@ -57,6 +57,7 @@ sync_interval = 100us
 [slave0]
 canid = 0x100
 heartbeat = 10ms
+profile = 402 # the major profile of the slave
 mandatory = true # define if slave mandatory or not
 configure = true # define if we do slave configuration or not (if not we assume slave configuration already set)
 numrxpdo = 4 # define the number of RxPDOs of the device that we'll use
@@ -67,10 +68,17 @@ staticpdo = false # do we have to configure the device side PDOs? If staticpdo=t
 object=0x02893,0x00,INT32,0x253253
 ...
 
-[slave0.rxpdo0] # RxPDO configuration
+[slave0.rxpdo1] # RxPDO1 configuration (1 based)
 transmit_type = EVENT # (other values are SYNC, SYNC1-NN)
 interval = 1ms # the interval to be used, it's set on the master
 mapcount = 2 # how many items we have
 control_word=0x02893,0x00,INT32 # <local object> = <remote object>. local can be an alias? Arrays are assumed (device number is the sub-index)
 0x5013=0x02893,0x00,INT8
+
+[slave0.txpdo2] # TxPDO2 configuration (1 based)
+... (same as above)
+
+[slave0.pinmap] # pin mapping for slave0
+brake_on=bit,out,0x2983,bit0 # looks kind of messy?
+
 ```
